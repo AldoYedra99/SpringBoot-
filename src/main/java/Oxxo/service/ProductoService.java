@@ -135,4 +135,11 @@ public class ProductoService {
                 actualizado.getUsuario().getNombre()
         );
     }
+
+    @Transactional(readOnly = true)
+    public ProductoResponseDTO obtenerProductoDTO(Long id) {
+        Producto producto = repo.findById(id)
+                .orElseThrow(() -> new ProductoNotFoundException(id));
+        return convertitADTO(producto);
+    }
 }

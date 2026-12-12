@@ -40,12 +40,19 @@ public class ProductoController {
     }
 
     @GetMapping("/{id}")
+    public ResponseEntity<ProductoResponseDTO> obtenerPorId(
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(
+                service.obtenerProductoDTO(id)
+        );
+    /*@GetMapping("/{id}")
     public ResponseEntity<Producto> obtenerPorId(
             @PathVariable Long id) {
 
         return ResponseEntity.ok(
                 service.buscarProductoPorId(id)
-        );
+        );*/
     }
 
     @PostMapping
